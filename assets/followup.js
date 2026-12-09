@@ -30,7 +30,7 @@ export const AXES = [
 ];
 
 /* 처분요구별 기본 처리기한(개월) — 자체감사기준 제28조제2항 */
-export const TERM_MONTHS = { restitution: 3, discipline: 1, correction: 2, improvement: 2, recommendation: 2, notice: 2, caution: 2, accusation: 2, onsite: 0 };
+export const TERM_MONTHS = { restitution: 3, discipline: 1, correction: 2, improvement: 2, recommendation: 2, notice: 2, caution: 2, accusation: null, onsite: 0 };
 
 const NONE = /^(없음|없|무|미기재|미정|해당\s*없음|해당없음|미해당|비해당|no|none|n|-|—|na|n\/a|not set)$/i;
 
@@ -293,12 +293,12 @@ export function analyze(text, opts = {}) {
       }
       if (c.found && daysBetween(c.found, c.due) < 7) { flag("deadline", r.i); add("due_tight", "low", r.i); }
       if (c.done_ && c.done && c.done.getTime() > c.due.getTime()) {
-        flag("deadline", r.i); add("late_done", "high", r.i, { days: daysBetween(c.due, c.done) });
+        flag("deadline", r.i); add("late_done", "high", r.i, { daysList: [daysBetween(c.due, c.done)] });
       }
       if (c.done_ && !c.done) { flag("deadline", r.i); add("done_missing", "med", r.i); }
       const open = c.notStarted || c.progress;
       if (open && c.due.getTime() < asOf.getTime()) {
-        flag("deadline", r.i); add("overdue", "high", r.i, { days: daysBetween(c.due, asOf) });
+        flag("deadline", r.i); add("overdue", "high", r.i, { daysList: [daysBetween(c.due, asOf)] });
       }
     }
 

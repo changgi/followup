@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""대표 스크린샷 — 라이브 KO/EN 1920·390.
+"""대표 스크린샷 — 라이브 KO/EN 1920(첫 화면·전체)·390. deliverables 폴더에 남긴다.
 
 사용법: python3 scripts/shots_live.py <slug> <base-url> <out-dir>
 """
@@ -38,8 +38,10 @@ def main() -> int:
                 )
                 page = ctx.new_page()
                 page.goto(url, wait_until="load")
-                page.wait_for_timeout(1600)
+                page.wait_for_timeout(1800)
                 page.screenshot(path=str(out / f"{slug}-{lang}-{tag}.png"), full_page=True)
+                if w == 1920:
+                    page.screenshot(path=str(out / f"{slug}-{lang}-{tag}-first.png"))
                 ctx.close()
                 print(out / f"{slug}-{lang}-{tag}.png")
         b.close()

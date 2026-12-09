@@ -81,6 +81,7 @@ describe("값 해석", () => {
     expect(expectedDue(d, "correction").toISOString().slice(0, 10)).toBe("2026-05-12");
     expect(expectedDue(d, "discipline").toISOString().slice(0, 10)).toBe("2026-04-12");
     expect(expectedDue(d, "restitution").toISOString().slice(0, 10)).toBe("2026-06-12");
+    expect(expectedDue(d, "accusation")).toBeNull();
     expect(expectedDue(d, null)).toBeNull();
     expect(TERM_MONTHS.correction).toBe(2);
   });
@@ -164,7 +165,7 @@ describe("가장자리", () => {
   it("기한을 넘긴 완료를 지적한다", () => {
     const t = base + "F-1,감사,2026-03-12,견적,시정,계약법,2026-05-12,재무과,김,완료,2026-06-01,서식 개정,서식,아니오,2026-06-10";
     const r = run(t);
-    expect(r.findings.find((f) => f.code === "late_done").data.days).toBe(20);
+    expect(r.findings.find((f) => f.code === "late_done").data.daysList).toEqual([20]);
   });
   it("기한 안 완료는 지적하지 않는다", () => {
     const t = base + "F-1,감사,2026-03-12,견적,시정,계약법,2026-05-12,재무과,김,완료,2026-05-01,서식 개정,서식,아니오,2026-05-10";
